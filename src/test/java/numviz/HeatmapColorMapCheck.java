@@ -138,7 +138,7 @@ public class HeatmapColorMapCheck {
     /** 既存 Rgb 系との明度単調性の比較（測定値の表示と方向の確認）。 */
     private static void compareWithRgb() {
         for (ColorMap map : new ColorMap[] {
-                new RgbNbit(3), new RgbNbit(4), new Rgb8bit() }) {
+                new Rgb3bit(), new Rgb4bit(), new Rgb8bit() }) {
             int n = map.getNumColors();
             int decreases = 0;
             double prevL = oklabL(map.getColor(0));
@@ -150,8 +150,7 @@ public class HeatmapColorMapCheck {
                 prevL = l;
             }
             System.out.printf("%s: n=%d L non-increasing steps=%d/%d%n",
-                    map.getClass().getSimpleName()
-                            + (map instanceof RgbNbit ? "(n=" + n + ")" : ""),
+                    map.getClass().getSimpleName(),
                     n, decreases, n - 1);
             assertTrue("Rgb L is not monotonic (n=" + n + ")",
                     decreases > 0);
