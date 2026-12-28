@@ -5,17 +5,17 @@ import java.awt.*;
 /**
  * @author Shin-Ichiro Serizawa <zawashin@outlook.com>
  */
-public class Rainbow3Bit extends ColorMap {
+public class Rgb4bit extends ColorMap {
 
     /**
      *
      */
-    public Rainbow3Bit() {
-        numColors = 8;
+    public Rgb4bit() {
+        numColors = 16;
         colors = new Color[numColors + 2];
         blue = 0;
-        green = numColors / 2;
-        red = numColors - 1;
+        green = 8;
+        red = 15;
         white = numColors;
         black = numColors + 1;
 
@@ -23,7 +23,7 @@ public class Rainbow3Bit extends ColorMap {
             int r, g, b;
             double level = (double) i / (numColors - 1);
             double weighted = Math.cos(4.0 * Math.PI * level);
-            int col_val = (int) ((-weighted / 2.0 + 0.5) * numColors * 32);
+            int col_val = (int) ((-weighted / 2.0 + 0.5) * numColors * 16);
             if (level > 1.0) { // 赤
                 r = 255;
                 g = 0;
@@ -51,7 +51,6 @@ public class Rainbow3Bit extends ColorMap {
             } // 青～水
             colors[i] = new Color(r, g, b);
         }
-
         colors[white] = new Color(255, 255, 255);
         colors[black] = new Color(0, 0, 0);
     }
