@@ -10,8 +10,8 @@ public class GrayScale8bit extends ColorMap {
     public GrayScale8bit() {
         numColors = 256;
         colors = new Color[numColors];
-        white = 0;
-        black = numColors - 1;
+        white = numColors - 1;
+        black = 0;
 
         for (int i = 0; i < numColors; i++) {
             // Interpolate RGB values
