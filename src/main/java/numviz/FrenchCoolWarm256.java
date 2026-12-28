@@ -5,9 +5,9 @@ import java.awt.*;
 /**
  * @author Shin-Ichiro Serizawa <zawashin@outlook.com>
  */
-public class FrenchCoolWarm8bit extends ColorMap {
+public class FrenchCoolWarm256 extends ColorMap {
 
-    public FrenchCoolWarm8bit() {
+    public FrenchCoolWarm256() {
         numColors = 256;
         colors = new Color[numColors + 2];
         white = numColors;

@@ -3,13 +3,6 @@ package numviz;
 import java.awt.Color;
 import java.util.HashSet;
 import java.util.Set;
-import numviz.ColorMap;
-import numviz.HeatmapColorMap;
-import numviz.HeatmapColorMap16;
-import numviz.HeatmapColorMap256;
-import numviz.HeatmapColorMap8;
-import numviz.Rgb8bit;
-import numviz.RgbNbit;
 
 /**
  * HeatmapColorMap8 / 16 / 256 の不変条件テスト。
