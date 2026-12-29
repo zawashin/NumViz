@@ -90,6 +90,23 @@ public class NumVizReviewFixCheck {
         check("fitBounds margin throws", throwsIae(
                 () -> point.fitBounds(0.0, 1.0, 0.0, 1.0, 50)));
 
+        // swap() をまたいでフォント・線幅が保持され、変換は戻ること
+        TestPainter state = new TestPainter(100, 100);
+        java.awt.Font font = new java.awt.Font(
+                java.awt.Font.SERIF, java.awt.Font.BOLD, 20);
+        state.g2.setFont(font);
+        state.g2.setStroke(new java.awt.BasicStroke(3.0f));
+        state.g2.translate(10.0, 10.0);
+        state.swap();
+        state.swap();
+        check("font kept across swaps", state.g2.getFont().equals(font));
+        check("stroke kept across swaps",
+                ((java.awt.BasicStroke) state.g2.getStroke())
+                        .getLineWidth() == 3.0f);
+        check("transform reset by swap",
+                state.g2.getTransform().isIdentity());
+        state.dispose();
+
         System.out.println("NumVizReviewFixCheck: " + checks + " checks OK");
     }
 

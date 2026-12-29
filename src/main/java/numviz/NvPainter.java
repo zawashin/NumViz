@@ -29,7 +29,10 @@ public abstract class NvPainter<T> {
     protected double x0, y0;
     protected double scale;
     protected int xOffset, yOffset;
+    /** 裏画像への描画用。swap() のたびに表側と入れ替わる。 */
     protected Graphics2D g2;
+    /** 表画像に紐付く Graphics2D。swap() で g2 と入れ替わる。 */
+    private Graphics2D frontG2;
 
 
     /**
@@ -55,6 +58,8 @@ public abstract class NvPainter<T> {
         backImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
         this.colorMap = colorMap;
         backGroundColor = colorMap.getWhite();
+        frontG2 = frontImage.createGraphics();
+        applyRenderingHints(frontG2);
         g2 = backImage.createGraphics();
         applyRenderingHints(g2);
     }
@@ -251,17 +256,29 @@ public abstract class NvPainter<T> {
     /**
      * 表画像と裏画像を入れ替える。入れ替え後の裏画像には2フレーム前の
      * 内容が残るため、描画前に {@link #clear(Graphics)} が必要である。
-     * Graphics2D は作り直すため、フォントや線幅の設定は引き継がれない。
+     * Graphics2D は画像ごとに保持して一緒に入れ替えるため、フォント・
+     * 線幅・色の設定はフレームをまたいで引き継がれる。一方、座標変換と
+     * クリップは累積を防ぐため入れ替え時に初期状態へ戻し、レンダリング
+     * ヒントも既定を再適用する。
      * 描画スレッドと表示（EDT）が別々の場合、表示中の画像へ描き込む
      * 可能性がある点に注意すること（volatile は参照の可視性のみを保つ）。
      */
     public void swap() {
-        BufferedImage tmp = frontImage;
+        BufferedImage tmpImage = frontImage;
         frontImage = backImage;
-        backImage = tmp;
-        g2.dispose();
-        g2 = backImage.createGraphics();
+        backImage = tmpImage;
+        Graphics2D tmpG2 = frontG2;
+        frontG2 = g2;
+        g2 = tmpG2;
+        g2.setTransform(new java.awt.geom.AffineTransform());
+        g2.setClip(null);
         applyRenderingHints(g2);
+    }
+
+    /** 表裏の Graphics2D を破棄する。以後このペインタは使えない。 */
+    public void dispose() {
+        frontG2.dispose();
+        g2.dispose();
     }
 
     /**
