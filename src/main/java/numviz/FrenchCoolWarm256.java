@@ -12,6 +12,9 @@ public class FrenchCoolWarm256 extends ColorMap {
         colors = new Color[numColors + 2];
         white = numColors;
         black = numColors + 1;
+        blue = 0;
+        green = numColors / 2;
+        red = numColors - 1;
 
         for (int i = 0; i < numColors / 2; i++) {
             double t = (2.0 * i) / (numColors - 1);

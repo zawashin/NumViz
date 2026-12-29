@@ -10,11 +10,9 @@ import java.awt.*;
 public class NvPanel<T> extends JPanel {
 
     protected NvPainter<T> painter;
-    protected Image bufferedImage;
 
     public NvPanel(NvPainter<T> painter) {
         this.painter = painter;
-        this.bufferedImage = painter.getBufferedImage();
         setPreferredSize(
                 new Dimension(painter.getWidth(), painter.getHeight())
         );
@@ -32,8 +30,10 @@ public class NvPanel<T> extends JPanel {
         painter.saveImageAsPng(filePath);
     }
 
+    /** 描画して再描画を要求する。 */
     public void render() {
         painter.render();
+        repaint();
     }
 }
 

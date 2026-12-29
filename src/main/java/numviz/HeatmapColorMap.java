@@ -21,8 +21,7 @@ import java.awt.Color;
  * {@code colors} は {@code numColors + 2} 長で、有効添字は
  * {@code 0..numColors-1}、末尾2枠（添字 {@code numColors}、
  * {@code numColors + 1}）が白・黒である。したがって
- * {@link #getWhite()} は白、{@link #getBlack()} は黒を返す
- * （{@code GrayScale8bit} の白黒逆転は真似していない）。
+ * {@link #getWhite()} は白、{@link #getBlack()} は黒を返す。
  * 範囲外添字の扱いは基底クラスどおりで、{@code getColor(-1)} や
  * {@code getColor(numColors + 2)} は
  * {@link ArrayIndexOutOfBoundsException} になる。</p>
@@ -92,7 +91,7 @@ public abstract class HeatmapColorMap extends ColorMap {
         int m = CONTROL_POINTS.length;
         double[][] lab = new double[m][];
         for (int i = 0; i < m; i++) {
-            lab[i] = srgbToOklab(CONTROL_POINTS[i]);
+            lab[i] = OkLab.srgbToOklab(CONTROL_POINTS[i]);
         }
         double[] cumulative = new double[m];
         for (int i = 1; i < m; i++) {
@@ -113,7 +112,7 @@ public abstract class HeatmapColorMap extends ColorMap {
             for (int k = 0; k < 3; k++) {
                 p[k] = lab[seg][k] + f * (lab[seg + 1][k] - lab[seg][k]);
             }
-            rgb[i] = oklabToSrgb(p);
+            rgb[i] = OkLab.oklabToSrgb(p);
         }
         return rgb;
     }
@@ -146,21 +145,6 @@ public abstract class HeatmapColorMap extends ColorMap {
         return repairs;
     }
 
-    /** 成分 channel が他2成分に対して最も優位な色の添字。 */
-    private static int mostDominant(int[][] rgb, int channel) {
-        int best = 0;
-        int bestDominance = Integer.MIN_VALUE;
-        for (int i = 0; i < rgb.length; i++) {
-            int other = Math.max(rgb[i][(channel + 1) % 3],
-                                 rgb[i][(channel + 2) % 3]);
-            int dominance = rgb[i][channel] - other;
-            if (dominance > bestDominance) {
-                bestDominance = dominance;
-                best = i;
-            }
-        }
-        return best;
-    }
 
     private static boolean sameColor(int[] a, int[] b) {
         return a[0] == b[0] && a[1] == b[1] && a[2] == b[2];
@@ -171,9 +155,9 @@ public abstract class HeatmapColorMap extends ColorMap {
     }
 
     private static double relativeLuminance(int[] c) {
-        return 0.2126 * srgbToLinear(c[0] / 255.0)
-                + 0.7152 * srgbToLinear(c[1] / 255.0)
-                + 0.0722 * srgbToLinear(c[2] / 255.0);
+        return 0.2126 * OkLab.srgbToLinear(c[0] / 255.0)
+                + 0.7152 * OkLab.srgbToLinear(c[1] / 255.0)
+                + 0.0722 * OkLab.srgbToLinear(c[2] / 255.0);
     }
 
     private static double distance(double[] a, double[] b) {
@@ -181,51 +165,5 @@ public abstract class HeatmapColorMap extends ColorMap {
         double dy = a[1] - b[1];
         double dz = a[2] - b[2];
         return Math.sqrt(dx * dx + dy * dy + dz * dz);
-    }
-
-    // --- sRGB <-> OKLab 変換（Björn Ottosson の定義） ---
-
-    private static double srgbToLinear(double c) {
-        return (c <= 0.04045) ? c / 12.92
-                : Math.pow((c + 0.055) / 1.055, 2.4);
-    }
-
-    private static int linearToSrgb255(double c) {
-        double clamped = Math.max(0.0, Math.min(1.0, c));
-        double v = (clamped <= 0.0031308) ? 12.92 * clamped
-                : 1.055 * Math.pow(clamped, 1.0 / 2.4) - 0.055;
-        return (int) Math.round(v * 255.0);
-    }
-
-    private static double[] srgbToOklab(int[] c) {
-        double r = srgbToLinear(c[0] / 255.0);
-        double g = srgbToLinear(c[1] / 255.0);
-        double b = srgbToLinear(c[2] / 255.0);
-        double l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g
-                + 0.0514459929 * b);
-        double m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g
-                + 0.1073969566 * b);
-        double s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g
-                + 0.6299787005 * b);
-        return new double[] {
-            0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
-            1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
-            0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
-        };
-    }
-
-    private static int[] oklabToSrgb(double[] lab) {
-        double l = lab[0] + 0.3963377774 * lab[1] + 0.2158037573 * lab[2];
-        double m = lab[0] - 0.1055613458 * lab[1] - 0.0638541728 * lab[2];
-        double s = lab[0] - 0.0894841775 * lab[1] - 1.2914855480 * lab[2];
-        l = l * l * l;
-        m = m * m * m;
-        s = s * s * s;
-        double r = +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
-        double g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
-        double b = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s;
-        return new int[] {
-            linearToSrgb255(r), linearToSrgb255(g), linearToSrgb255(b),
-        };
     }
 }
