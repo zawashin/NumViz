@@ -10,7 +10,19 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <!-- ライブラリ側は利用側（SPHinx・DeZero4Jm の release 21）に合わせる -->
+        <!-- Java 25前提。NumCore内のnumvizモジュールと同一内容に保つ -->
         <maven.compiler.release>25</maven.compiler.release>
     </properties>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.13.0</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 </project>
