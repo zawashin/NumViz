@@ -4,7 +4,7 @@
 - 各種数値計算データの可視化
     - JPanelの派生クラスNVPanel
         - NVPanelをJFrameに貼り付ける。
-    - NVPanelの描画クラス
+    - NvPanelの描画クラス
         - FEMのメッシュなどを必要に応じて実装
 
 ## Mavenプロジェクトとして使う
@@ -28,8 +28,6 @@ mvn install
 ```
 
 ## ColorMap拡張（2026-12-28統合）
-
-SPHinx側にあった複製をここへ統合し、8・16段階版も含めました。
 
 - Heatmap系（viridis系、明度単調）: `HeatmapColorMap8/16/256`
 - 青→シアン→緑→黄→赤: `BlueGreenRedColorMap8/16/256`
