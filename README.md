@@ -5,8 +5,7 @@
     - JPanelの派生クラスNVPanel
         - NVPanelをJFrameに貼り付ける。
     - NVPanelの描画クラス
-        - FEMのメッシュ
-        - など
+        - FEMのメッシュなどを必要に応じて実装
 
 ## Mavenプロジェクトとして使う
 
