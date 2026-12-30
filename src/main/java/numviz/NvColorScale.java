@@ -45,7 +45,6 @@ public final class NvColorScale {
      *   <li>{@code darkblueoffwhitedarkred256}:
      *       濃い青→オフホワイト→濃い赤（符号付き量の発散型）</li>
      *   <li>{@code heatmap256}: viridis系（暗い紫→黄、明度が単調）</li>
-     *   <li>{@code rgb8bit}: 従来の {@link Rgb8bit}（虹色系）</li>
      * </ul>
      */
     public static ColorMap defaultColorMap() {
@@ -59,9 +58,6 @@ public final class NvColorScale {
         }
         if ("heatmap256".equalsIgnoreCase(name)) {
             return new HeatmapColorMap256();
-        }
-        if ("rgb8bit".equalsIgnoreCase(name)) {
-            return new Rgb8bit();
         }
         return new BlueGreenRedColorMap256();
     }

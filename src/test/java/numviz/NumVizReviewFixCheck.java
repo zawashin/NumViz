@@ -35,11 +35,11 @@ public class NumVizReviewFixCheck {
                 gray.getColor(0).equals(Color.BLACK)
                         && gray.getColor(255).equals(Color.WHITE));
 
-        Rgb8bit rgb = new Rgb8bit();
-        Color[] copy = rgb.getColors();
+        BlueGreenRedColorMap256 map = new BlueGreenRedColorMap256();
+        Color[] copy = map.getColors();
         copy[0] = Color.MAGENTA;
         check("getColors returns a copy",
-                !rgb.getColor(0).equals(Color.MAGENTA));
+                !map.getColor(0).equals(Color.MAGENTA));
 
         TestPainter painter = new TestPainter();
         painter.setScale(10.0);

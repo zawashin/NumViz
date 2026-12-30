@@ -41,7 +41,7 @@ public abstract class NvPainter<T> {
      * @param object
      */
     public NvPainter(int width, int height, T object) {
-        this(width, height, object, new Rgb8bit());
+        this(width, height, object, NvColorScale.defaultColorMap());
     }
 
     /**

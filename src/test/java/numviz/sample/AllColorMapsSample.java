@@ -17,9 +17,6 @@ import numviz.HeatmapColorMap256;
 import numviz.HeatmapColorMap8;
 import numviz.NvPainter;
 import numviz.NvPanel;
-import numviz.Rgb3bit;
-import numviz.Rgb4bit;
-import numviz.Rgb8bit;
 
 import javax.swing.*;
 import java.awt.Color;
@@ -44,9 +41,6 @@ public class AllColorMapsSample {
     /** 描画対象の全ColorMap（具象クラスのみ）。 */
     static List<ColorMap> allColorMaps() {
         return List.of(
-                new Rgb3bit(),
-                new Rgb4bit(),
-                new Rgb8bit(),
                 new GrayScale8bit(),
                 new FrenchCoolWarm256(),
                 new HeatmapColorMap8(),

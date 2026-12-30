@@ -38,16 +38,15 @@ mvn install
 - 青→シアン→緑→黄→赤: `BlueGreenRedColorMap8/16/256`
 - 黒→灰→白: `BlackGrayWhiteColorMap8/16/256`
 - 濃い青→オフホワイト→濃い赤: `DarkBlueOffWhiteDarkRedColorMap8/16/256`
-- 抽象基底: `HeatmapColorMap`、`ThreePointColorMap`（OKLab補間）、
-  `RainbowColorMap`（虹色。`Rgb3bit/4bit/8bit` の基底）
+- 抽象基底: `HeatmapColorMap`、`ThreePointColorMap`（OKLab補間）
 - その他: `FrenchCoolWarm256`（青→白→赤）、`GrayScale8bit`
 
 色表は末尾2枠が白・黒で、`getWhite()` は白、`getBlack()` は黒を返します。
 `getBlue()` / `getGreen()` / `getRed()` は各成分が最も優位な色です。
 
 検証コードは `src/test/java/numviz/` の
-`HeatmapColorMapCheck`（900項目）、`ThreePointColorMapCheck`（1,330項目）、
-`NvColorScaleCheck`、`NumVizReviewFixCheck`（19項目）です。
+`HeatmapColorMapCheck`（897項目）、`ThreePointColorMapCheck`（1,330項目）、
+`NvColorScaleCheck`、`NumVizReviewFixCheck`（22項目）です。
 
 ```sh
 mvn test-compile

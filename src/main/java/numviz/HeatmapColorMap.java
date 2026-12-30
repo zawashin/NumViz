@@ -5,8 +5,7 @@ import java.awt.Color;
 /**
  * ヒートマップ用の順序型（sequential）カラーマップの基底クラス。
  * 具体クラスは {@link HeatmapColorMap8}、{@link HeatmapColorMap16}、
- * {@link HeatmapColorMap256} で、末尾の数字は段階数である
- * （{@code Rgb8bit} のようなビット数ではない）。
+ * {@link HeatmapColorMap256} で、末尾の数字は段階数である。
  *
  * <p>配色は viridis 系の制御点10点を OKLab 色空間で補間して作る。
  * 制御点は暗い紫 {@code #440154} から黄 {@code #FDE725} までで、
@@ -17,7 +16,7 @@ import java.awt.Color;
  * （補正回数は {@link #getQuantizationRepairCount()} で確認できる。
  * 8・16段階では0回、256段階では6回・最大+1である）。</p>
  *
- * <p>表の作りは既存クラス（{@code RgbNbit} 等）の慣行に合わせる。
+ * <p>表の作りは既存の色表クラスの慣行に合わせる。
  * {@code colors} は {@code numColors + 2} 長で、有効添字は
  * {@code 0..numColors-1}、末尾2枠（添字 {@code numColors}、
  * {@code numColors + 1}）が白・黒である。したがって
