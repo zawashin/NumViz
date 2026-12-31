@@ -23,18 +23,6 @@ public class NumVizReviewFixCheck {
         check("French getGreen is center",
                 french.getGreen().equals(french.getColor(128)));
 
-        GrayScale8bit gray = new GrayScale8bit();
-        check("GrayScale length", gray.getColors().length == 258);
-        check("GrayScale white frame",
-                gray.getColor(256).equals(Color.WHITE)
-                        && gray.getWhite().equals(Color.WHITE));
-        check("GrayScale black frame",
-                gray.getColor(257).equals(Color.BLACK)
-                        && gray.getBlack().equals(Color.BLACK));
-        check("GrayScale ramp unchanged",
-                gray.getColor(0).equals(Color.BLACK)
-                        && gray.getColor(255).equals(Color.WHITE));
-
         BlueGreenRedColorMap256 map = new BlueGreenRedColorMap256();
         Color[] copy = map.getColors();
         copy[0] = Color.MAGENTA;

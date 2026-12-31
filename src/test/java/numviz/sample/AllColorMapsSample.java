@@ -11,7 +11,6 @@ import numviz.DarkBlueOffWhiteDarkRedColorMap16;
 import numviz.DarkBlueOffWhiteDarkRedColorMap256;
 import numviz.DarkBlueOffWhiteDarkRedColorMap8;
 import numviz.FrenchCoolWarm256;
-import numviz.GrayScale8bit;
 import numviz.HeatmapColorMap16;
 import numviz.HeatmapColorMap256;
 import numviz.HeatmapColorMap8;
@@ -41,7 +40,6 @@ public class AllColorMapsSample {
     /** 描画対象の全ColorMap（具象クラスのみ）。 */
     static List<ColorMap> allColorMaps() {
         return List.of(
-                new GrayScale8bit(),
                 new FrenchCoolWarm256(),
                 new HeatmapColorMap8(),
                 new HeatmapColorMap16(),
