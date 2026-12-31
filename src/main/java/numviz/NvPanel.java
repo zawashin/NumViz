@@ -17,6 +17,7 @@ public class NvPanel<T> extends JPanel {
                 new Dimension(painter.getWidth(), painter.getHeight())
         );
         setDoubleBuffered(true); // 念のため
+        setBackground(Color.WHITE);
     }
 
     @Override

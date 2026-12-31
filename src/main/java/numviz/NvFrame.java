@@ -1,5 +1,6 @@
 package numviz;
 
+import java.awt.Color;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
@@ -14,6 +15,7 @@ public class NvFrame extends JFrame {
         this.painter = painter;
         this.panel = new NvPanel<>(painter);
         setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setBackground(Color.WHITE);
         add(panel);
         pack();
     }

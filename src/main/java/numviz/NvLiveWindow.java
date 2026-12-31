@@ -1,6 +1,7 @@
 package numviz;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.concurrent.atomic.AtomicReference;
@@ -63,6 +64,7 @@ public class NvLiveWindow<T> extends JPanel implements Runnable {
         this.statusText = statusText;
         this.showSpeed = showSpeed;
         setLayout(new BorderLayout());
+        setBackground(Color.WHITE);
         add(panel, BorderLayout.CENTER);
     }
 
@@ -112,11 +114,13 @@ public class NvLiveWindow<T> extends JPanel implements Runnable {
         Thread drawThread = new Thread(this, "drawing");
         SwingUtilities.invokeLater(() -> {
             frame = new JFrame(title);
+            frame.getContentPane().setBackground(Color.WHITE);
             frame.setLayout(new BorderLayout());
             frame.add(this, BorderLayout.CENTER);
 
             statusLabel = new JLabel("");
             JPanel controls = new JPanel();
+            controls.setBackground(Color.WHITE);
 
             if (control != null) {
                 JButton pauseButton = new JButton("一時停止");
