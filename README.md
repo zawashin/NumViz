@@ -9,12 +9,12 @@
 
 > NumVizは現在、NumCoreリポジトリ内の `numviz/` モジュールとしても
 > 開発しています。このリポジトリの `src/` 以下はモジュール側と
-> 同一内容に保ちます。artifact座標 `zawashin:NumViz:1.0-SNAPSHOT`
+> 同一内容に保ちます。artifact座標 `zawashin:numviz:1.0-SNAPSHOT`
 > とパッケージ名 `numviz` はどちらも同じです。
 
 ## Mavenプロジェクトとして使う
 
-座標は `zawashin:NumViz:1.0-SNAPSHOT`、Java 25前提です。
+座標は `zawashin:numviz:1.0-SNAPSHOT`、Java 25前提です。
 利用側プロジェクト（SPHinx、DeZero step48など）は複製を持たず、
 依存宣言で使います。まずこのリポジトリでローカルインストールします。
 
@@ -27,7 +27,7 @@ mvn install
 ```xml
 <dependency>
     <groupId>zawashin</groupId>
-    <artifactId>NumViz</artifactId>
+    <artifactId>numviz</artifactId>
     <version>1.0-SNAPSHOT</version>
 </dependency>
 ```
