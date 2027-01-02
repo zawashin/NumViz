@@ -25,4 +25,12 @@
             </plugins>
         </pluginManagement>
     </build>
+    <dependencies>
+        <dependency>
+            <groupId>org.apache.xmlgraphics</groupId>
+            <artifactId>batik-svggen</artifactId>
+            <version>1.20</version>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
 </project>
