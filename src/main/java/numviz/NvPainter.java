@@ -319,6 +319,97 @@ public abstract class NvPainter<T> {
         }
     }
 
+    /**
+     * 現在の描画対象をSVGとして保存する。拡張子 {@code .svg} が
+     * 無ければ付ける。既存のペインタはそのまま使える。
+     *
+     * <p>表画像を書き出す {@link #saveImageAsPng(String)} と違い、
+     * こちらは {@code g2} をSVG記録用の Graphics2D へ一時的に
+     * 差し替えて {@link #render()} を再実行する。そのため
+     * {@code render()} は、呼ばれるたびに同じ描画を行う
+     * （計算を進めるなどの副作用を持たない）ことが前提である。
+     * 差し替え前の {@code g2} の状態（座標変換、クリップ、フォント、
+     * 色、線幅、レンダリングヒント）はSVG側へ引き継がれる。
+     * 終了後は元の {@code g2} へ戻し、SVG用 Graphics2D は破棄する。
+     * 表裏画像とその Graphics2D の対応は変わらない
+     * （{@code render()} の中で {@link #swap()} するペインタでも同じ）。
+     * 描画スレッドが {@code render()} や {@link #swap()} を実行している
+     * 最中に呼んではならない。</p>
+     *
+     * <p>描画命令1件がSVG要素1件になるため、粒子や要素の数だけ
+     * 要素数が増え、ファイルも大きくなる。目安はREADMEの
+     * 「SVG出力」を参照すること。フォントは埋め込まないため、
+     * 文字は表示側のフォントで描かれる。</p>
+     *
+     * <p>Apache Batik は optional 依存であり、SVGを使わない利用側には
+     * 引き継がれない。SVGを使う利用側は、自分の {@code pom.xml} に
+     * 次の依存を追加すること。</p>
+     *
+     * <pre>{@code
+     * <dependency>
+     *     <groupId>org.apache.xmlgraphics</groupId>
+     *     <artifactId>batik-svggen</artifactId>
+     *     <version>1.20</version>
+     * </dependency>
+     * }</pre>
+     *
+     * @param dataPath 保存先パス
+     * @throws IllegalStateException Batik がクラスパスに無い場合
+     * @throws UncheckedIOException 保存に失敗した場合
+     */
+    public void saveImageAsSvg(String dataPath) {
+        if (dataPath.endsWith(".svg")) {
+            this.dataPath = dataPath;
+        } else {
+            this.dataPath = dataPath + ".svg";
+        }
+        try {
+            NvSvgExporter.save(this, this.dataPath);
+        } catch (NoClassDefFoundError e) {
+            throw new IllegalStateException(
+                    "SVG output requires Apache Batik, which is an"
+                            + " optional dependency of NumViz and is not"
+                            + " on the classpath (missing class: "
+                            + e.getMessage() + "). Add the following to"
+                            + " your pom.xml:\n"
+                            + "<dependency>\n"
+                            + "    <groupId>org.apache.xmlgraphics</groupId>\n"
+                            + "    <artifactId>batik-svggen</artifactId>\n"
+                            + "    <version>1.20</version>\n"
+                            + "</dependency>",
+                    e);
+        }
+    }
+
+    /**
+     * SVG出力用に裏画像用 {@code g2} を差し替え、元のものを返す。
+     * 復旧は {@link #endSvgRender(Graphics2D, Graphics2D)} で行う。
+     */
+    Graphics2D beginSvgRender(Graphics2D svgG2) {
+        Graphics2D original = g2;
+        g2 = svgG2;
+        return original;
+    }
+
+    /**
+     * {@link #beginSvgRender(Graphics2D)} の差し替えを元へ戻す。
+     * {@code render()} の中で {@link #swap()} が呼ばれた場合は、
+     * SVG用 Graphics2D が表側へ移り、表裏画像も入れ替わっているため、
+     * 画像の入れ替えも含めて差し替え前の対応へ戻す。
+     * SVG用 Graphics2D の破棄は呼び出し側（NvSvgExporter）が行う。
+     */
+    void endSvgRender(Graphics2D svgG2, Graphics2D original) {
+        if (g2 == svgG2) {
+            g2 = original;
+        } else if (frontG2 == svgG2) {
+            BufferedImage tmpImage = frontImage;
+            frontImage = backImage;
+            backImage = tmpImage;
+            frontG2 = g2;
+            g2 = original;
+        }
+    }
+
     /** 物理座標を画素座標へ変換する。丸めは四捨五入で、負の座標でも向きは変わらない。 */
     public int[] getXY(double x, double y) {
         int xc = xOffset + (int) Math.round(scale * x);

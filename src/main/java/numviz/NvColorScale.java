@@ -84,17 +84,36 @@ public final class NvColorScale {
         return (int) Math.round(t * (map.getNumColors() - 1));
     }
 
-    /** 横向きカラーバーを描く。左端が min、右端が max に対応する。 */
+    /**
+     * 横向きカラーバーを描く。左端が min、右端が max に対応する。
+     * 同じ色が連続する列は1つの矩形にまとめて描くため、描画結果は
+     * 1列ずつ描く場合と同一で、矩形の数は色表の段数以下になる
+     * （SVG出力時の要素数を抑えるため）。
+     */
     public static void drawColorBar(Graphics2D g2, ColorMap map,
                              int x, int y, int width, int height) {
-        for (int i = 0; i < width; i++) {
-            double t = (width > 1) ? (double) i / (width - 1) : 0.0;
-            int idx = (int) Math.round(t * (map.getNumColors() - 1));
-            g2.setColor(map.getColor(idx));
-            g2.fillRect(x + i, y, 1, height);
+        if (width > 0) {
+            int runStart = 0;
+            int runIndex = colorIndexAt(map, 0, width);
+            for (int i = 1; i < width; i++) {
+                int idx = colorIndexAt(map, i, width);
+                if (idx != runIndex) {
+                    g2.setColor(map.getColor(runIndex));
+                    g2.fillRect(x + runStart, y, i - runStart, height);
+                    runStart = i;
+                    runIndex = idx;
+                }
+            }
+            g2.setColor(map.getColor(runIndex));
+            g2.fillRect(x + runStart, y, width - runStart, height);
         }
         g2.setColor(Color.BLACK);
         g2.drawRect(x, y, width, height);
+    }
+
+    private static int colorIndexAt(ColorMap map, int i, int width) {
+        double t = (width > 1) ? (double) i / (width - 1) : 0.0;
+        return (int) Math.round(t * (map.getNumColors() - 1));
     }
 
     /**
